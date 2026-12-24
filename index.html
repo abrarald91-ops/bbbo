@@ -1,0 +1,46 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بيت نبتة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#284730;--leaf:#2f5d34;--on:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,sans-serif}
+main{max-width:560px;margin:auto;padding:20px 14px 110px}h1{margin:0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{background:var(--card);border:1px solid #ddd;border-radius:4px;overflow:hidden;text-align:center;cursor:pointer}
+label:has(:checked){border-color:var(--leaf)}label:has(:focus-visible){outline:3px solid var(--leaf)}
+input{position:absolute;opacity:0}img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+footer{position:fixed;bottom:0;inset-inline:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card)}
+button{display:block;width:100%;max-width:528px;margin:auto;border:0;border-radius:4px;padding:14px;background:var(--leaf);color:var(--on);font:800 1rem Tajawal,sans-serif}
+button:disabled{opacity:.5}
+</style></head><body><main>
+<h1>بيت نبتة</h1>
+<p>حياك الله، اختر اللي يعجبك</p>
+<div id="list" class="g"></div>
+</main>
+<footer><button id="send" disabled>اختر نبتة</button></footer>
+<script>
+const PLANTS = [
+  ["i/2.jpg", "نبتة 1"],
+  ["2.jpg", "نبتة 2"],
+  ["3.jpg", "نبتة 3"],
+  ["4.jpg", "نبتة 4"]
+];
+const PHONE = "966558127931";
+
+document.getElementById("list").innerHTML = PLANTS.map(([file, name]) =>
+  `<label><input type="radio" name="p" value="${name}"><img src="${file}" alt="${name}">${name}</label>`
+).join("");
+
+const b = document.getElementById("send");
+document.addEventListener("change", () => {
+  b.disabled = false;
+  b.textContent = "أرسل الطلب بالواتساب";
+});
+b.onclick = () => {
+  const p = document.querySelector("[name=p]:checked");
+  const m = `السلام عليكم، أبغى:\n${p.value}`;
+  location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`;
+};
+</script></body></html>

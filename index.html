@@ -17,33 +17,33 @@ button{display:block;width:100%;max-width:528px;margin:auto;border:0;border-radi
 button:disabled{opacity:.5}
 </style>
 </head><body><main>
-<h1>بيـَت نبتة </h1>       #  عنوان    بحط اسم المحل 
-<p>حياك الله، اختر اللي يعجبك</p>        تعزيز وترحيب 
-  <p>انواع البوتشس</p>    عشان اعرف اني بدخل على صفحة البوتس مو مهم          
+<h1>بيـَت نبتة </h1>       
+<p>حياك الله، اختر اللي يعجبك</p>         
+  <p>انواع البوتشس</p>             
 <div id="list" class="g"></div>
 </main>
 <footer><button id="send" disabled>اختر نبتة</button></footer>
 <script>   
-   ازرار بحط صور لانواع النبته وادخل صور للخيارات لا انسى اسمي  النبتات والخيار على حسب الصوره بنقيه 
+    
 const PLANTS = [
   ["1.jpg", "بوتس متسلق فخار بيت نبته اخضر"],
   ["2.jpg", "بوتس صغير بفخار بدون هولدر  "],
   ["3.jpg", "بوتس صغير مع هولدر بفخار كلاسيك "],
   ["4.jpg", "بوتس متسلق وردي بفخار بيت نبته"]
 ];
-  بغير الرقم حق الواتس 
+     
 const PHONE = "966558127931";
 
 document.getElementById("list").innerHTML = PLANTS.map(([file, name]) =>
   `<label><input type="radio" name="p" value="${name}"><img src="${file}" alt="${name}">${name}</label>`
 ).join("");
-زر برسل الخيلار بالواتسس بيوديه على طول لاانسى احط ررساله للطلب زي السلام عباره رسميه        
+        
 const b = document.getElementById("send");
 document.addEventListener("change", () => {
   b.disabled = false;
   b.textContent = "أرسل الطلب بالواتساب";
 });
-  عباره مع اختيار itme مع رساله محترمه على رقم الواتس بحط رساله بودنننننننن   صوره وواله قروشه 
+   
 b.onclick = () => {
   const p = document.querySelector("[name=p]:checked");
   const m = `السلام عليكم، أبغى:\n${p.value}`;
